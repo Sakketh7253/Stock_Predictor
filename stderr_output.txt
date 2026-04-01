@@ -1,0 +1,19 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1775026428.759674   30312 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1775026431.771280   30312 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+[*********************100%***********************]  1 of 1 completed
+Traceback (most recent call last):
+  File "C:\Users\sakke\OneDrive\Desktop\Projects\Stock-Predictor-main\pipeline\train_pipeline.py", line 165, in <module>
+    results = pipeline.run_pipeline("AAPL", "2023-01-01", "2024-01-01", model_type="QFSVM")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sakke\OneDrive\Desktop\Projects\Stock-Predictor-main\pipeline\train_pipeline.py", line 126, in run_pipeline
+    model.fit(X_train, y_train, sample_weights=w_train)
+  File "C:\Users\sakke\OneDrive\Desktop\Projects\Stock-Predictor-main\models\qfsvm.py", line 36, in fit
+    self.model.fit(X_train_q, y_train, sample_weight=sample_weights)
+  File "C:\Users\sakke\OneDrive\Desktop\Projects\Stock-Predictor-main\.venv\Lib\site-packages\sklearn\base.py", line 1336, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sakke\OneDrive\Desktop\Projects\Stock-Predictor-main\.venv\Lib\site-packages\sklearn\svm\_base.py", line 284, in fit
+    raise ValueError(
+ValueError: The dual coefficients or intercepts are not finite. The input data may contain large values and need to be preprocessed.
