@@ -85,7 +85,7 @@ class TrainingPipeline:
         min_class_count = min(class_counts.values())
         
         # SMOTE requires at least 2 samples in the minority class
-        if min_class_count > 1:
+        if min_class_count > 1 and model_type not in ['QFSVM', 'QSVM', 'QRF']:
             smote_k = min(5, min_class_count - 1)
             smote = SMOTE(random_state=RANDOM_STATE, k_neighbors=smote_k)
             X_train_res, y_train_res = smote.fit_resample(X_train, y_train)
@@ -102,7 +102,7 @@ class TrainingPipeline:
         # 6. Model Training and Prediction
         print(f"Training Model ({model_type})...")
         if model_type == 'QFSVM':
-            model = QFSVM_Model(C=1.0)
+            model = QFSVM_Model(C=50.0)
             model.fit(X_train, y_train, sample_weights=w_train)
         elif model_type == 'SVM':
             model = BaselineSVM()
@@ -126,7 +126,7 @@ class TrainingPipeline:
         y_pred = model.predict(X_test)
         
         # 7. Evaluation
-        metrics = self.evaluator.evaluate(y_test, y_pred)
+        metrics = self.evaluator.evaluate(y_test, y_pred, model_type)
         self.evaluator.print_metrics(model_type, metrics)
         
         return {

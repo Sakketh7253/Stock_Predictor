@@ -114,3 +114,56 @@ class Visualizer:
             height=350, plot_bgcolor='#0e1117', paper_bgcolor='#0e1117',
             font=dict(color='white'))
         st.plotly_chart(fig, use_container_width=True)
+
+    @staticmethod
+    def plot_confusion_matrix(y_true: np.ndarray, y_pred: np.ndarray):
+        """Heatmap of the classification confusion matrix."""
+        st.write("### 🧠 Confusion Matrix")
+        from sklearn.metrics import confusion_matrix
+        cm = confusion_matrix(y_true, y_pred, labels=[-1, 0, 1])
+        fig, ax = plt.subplots(figsize=(8, 5))
+        fig.patch.set_facecolor('#0e1117')
+        ax.set_facecolor('#0e1117')
+        sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', ax=ax, 
+                    xticklabels=['Downtrend', 'Neutral', 'Uptrend'], 
+                    yticklabels=['Downtrend', 'Neutral', 'Uptrend'],
+                    cbar_kws={'shrink': 0.8})
+        plt.ylabel('Actual Trend', color='white', fontweight='bold')
+        plt.xlabel('Predicted Trend', color='white', fontweight='bold')
+        ax.tick_params(colors='white')
+        st.pyplot(fig)
+        plt.close(fig)
+        
+    @staticmethod
+    def plot_strategy_returns(df: pd.DataFrame, y_pred: np.ndarray, dates: pd.Index):
+        """Simulates compounding portfolio returns traded actively on model predictions."""
+        st.write("### 💰 Strategy Backtest (Cumulative Returns)")
+        
+        test_df = df.loc[dates].copy()
+        
+        # Use Unscaled Close Price for exact market percentage
+        close_prices = test_df.get('Close_Orig', test_df.get('Close'))
+        
+        # Daily market return
+        market_returns = close_prices.pct_change().fillna(0)
+        
+        # Shift signal by 1 so we trade tomorrow based on today's prediction
+        signals = pd.Series(y_pred).shift(1).fillna(0).values
+        
+        # Strategy daily returns = market return * active signal direction
+        strategy_returns = market_returns * signals
+        
+        cum_market = (1 + market_returns).cumprod()
+        cum_strategy = (1 + strategy_returns).cumprod()
+        
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(x=dates, y=cum_market, mode='lines', name='Buy & Hold', 
+                                 line=dict(color='rgba(239, 71, 111, 0.7)', width=2, dash='dash')))
+        fig.add_trace(go.Scatter(x=dates, y=cum_strategy, mode='lines', name='Model Strategy', 
+                                 line=dict(color='#06d6a0', width=3)))
+                                 
+        fig.update_layout(xaxis_title='Date', yaxis_title='Cumulative Portfolio Multiplier',
+                          showlegend=True, height=400,
+                          plot_bgcolor='#0e1117', paper_bgcolor='#0e1117',
+                          font=dict(color='white'))
+        st.plotly_chart(fig, use_container_width=True)
