@@ -1,3 +1,13 @@
+---
+title: QFSVM Stock Predictor
+emoji: 📈
+colorFrom: blue
+colorTo: indigo
+sdk: streamlit
+app_file: streamlit_app.py
+pinned: false
+---
+
 # Stock Market Forecasting Based on Quantum Fuzzy Support Vector Machine (QFSVM)
 
 This research-level project implements a hybrid machine learning model to predict stock market trends. The primary model, **Quantum Fuzzy Support Vector Machine (QFSVM)**, integrates Fuzzy Logic for handling financial data uncertainty and a Quantum-Inspired Kernel (ZZFeatureMap via Qiskit simulator) for optimal non-linear feature mapping. 
