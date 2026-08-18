@@ -6,6 +6,7 @@ colorTo: indigo
 sdk: streamlit
 app_file: streamlit_app.py
 pinned: false
+license: mit
 ---
 
 # Stock Market Forecasting Based on Quantum Fuzzy Support Vector Machine (QFSVM)
